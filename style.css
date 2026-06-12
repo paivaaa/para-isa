@@ -1,0 +1,166 @@
+
+
+body{
+    background:#ffd8e8;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+}
+
+/* CORAÇÕES DO FUNDO */
+
+.heart-bg{
+    position:absolute;
+    bottom:-50px;
+    animation:subir linear infinite;
+    opacity:.8;
+}
+
+@keyframes subir{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    100%{
+        transform:translateY(-120vh);
+    }
+}
+
+/* CONTAINER */
+
+.container{
+    text-align:center;
+    z-index:10;
+    width:90%;
+    max-width:800px;
+}
+
+/* TÍTULO */
+
+.titulo{
+    color:#8a2be2;
+    margin-bottom:80px;
+    font-size:2rem;
+    text-shadow:0 0 10px rgba(138,43,226,.2);
+}
+
+/* CORAÇÃO */
+
+.heart{
+    width:220px;
+    height:220px;
+    background:#8a2be2;
+    position:relative;
+    margin:auto;
+    transform:rotate(-45deg);
+    cursor:pointer;
+    transition:1.2s;
+    box-shadow:0 0 30px rgba(138,43,226,.5);
+}
+
+.heart::before,
+.heart::after{
+    content:"";
+    width:220px;
+    height:220px;
+    background:#8a2be2;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart::before{
+    top:-110px;
+    left:0;
+}
+
+.heart::after{
+    top:0;
+    left:110px;
+}
+
+.heart:hover{
+    transform:rotate(-45deg) scale(1.08);
+}
+
+.heart.aberto{
+    transform:rotate(-45deg) scale(2.5);
+    opacity:0;
+}
+
+/* MENSAGEM */
+
+.message{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.15);
+
+    opacity:0;
+    transform:translateY(50px);
+
+    transition:1s;
+}
+
+.message h2{
+    color:#8a2be2;
+    margin-bottom:15px;
+}
+
+.message p{
+    line-height:1.8;
+}
+
+/* BOTÕES */
+
+button{
+    margin-top:20px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#8a2be2;
+    color:white;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+/* GALERIA FUTURA */
+
+.future{
+    display:none;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(0,0,0,.15);
+}
+
+.future h2{
+    color:#8a2be2;
+}
+
+.photo-grid{
+    margin-top:20px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.photo{
+    height:120px;
+    border:3px dashed #c6a0ff;
+    border-radius:15px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:2rem;
+}
